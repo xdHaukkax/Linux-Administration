@@ -33,4 +33,4 @@ jobs:
       - name: Run tests
         run: |
           cd viikko5
-          pytest -v
+          PYTHONPATH=. pytest -v
