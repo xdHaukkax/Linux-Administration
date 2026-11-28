@@ -1,0 +1,36 @@
+name: Week 5 CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          cd viikko5
+          pip install -r requirements.txt
+          pip install pytest ruff
+
+      - name: Run Ruff
+        run: |
+          cd viikko5
+          ruff check app tests
+
+      - name: Run tests
+        run: |
+          cd viikko5
+          pytest -v
