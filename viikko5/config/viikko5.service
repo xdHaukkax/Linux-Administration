@@ -1,0 +1,18 @@
+[Unit]
+Description=Week 5 AI Chat Application
+After=network.target mariadb.service ollama.service
+Requires=mariadb.service ollama.service
+
+[Service]
+Environment=HOME=/tmp
+User=viikko5
+Group=viikko5
+WorkingDirectory=/opt/viikko5
+EnvironmentFile=/etc/viikko5/viikko5.env
+EnvironmentFile=-/etc/viikko5/deploy.env
+ExecStart=/opt/viikko5/venv/bin/gunicorn --workers 2 --timeout 180 --bind 127.0.0.1:8001 app.main:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

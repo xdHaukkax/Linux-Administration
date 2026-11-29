@@ -18,3 +18,4 @@ viikko4-db.php
 id_rsa
 id_ed25519
 backup_to_b
+!viikko5/config/schema.sql
