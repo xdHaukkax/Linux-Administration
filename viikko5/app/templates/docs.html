@@ -255,6 +255,7 @@ Only the Week 5 application service is restarted during deployment.
 <h2>6. Users, Database and Security</h2>
 <ul>
     <li>The application runs as the dedicated Linux user <code>viikko5</code>.</li>
+    <li>The <code>viikko5</code> account uses <code>/usr/sbin/nologin</code> and cannot log in interactively.</li>
     <li>The systemd service uses the <code>viikko5</code> group.</li>
     <li>Database credentials are stored in
         <code>/etc/viikko5/viikko5.env</code>, not in the repository.</li>
@@ -264,6 +265,18 @@ Only the Week 5 application service is restarted during deployment.
     <li>The deployment SSH private key is stored in GitHub Secrets.</li>
     <li>Ollama and Gunicorn listen on localhost, not on public interfaces.</li>
 </ul>
+<div class="card">
+    <strong>Verified server permissions:</strong>
+    <ul>
+        <li>Application user and group: viikko5:viikko5.</li>
+        <li>Application directory owner: viikko5:viikko5.</li>
+        <li>Environment file: root:viikko5, permissions 640.</li>
+        <li>Deployment metadata: root:root, permissions 644.</li>
+        <li>Database user: viikko5_user@localhost.</li>
+        <li>Database privileges: SELECT, INSERT and CREATE
+            on viikko5_chat only.</li>
+    </ul>
+</div>
 <p>
 The environment file and private keys must not be committed to Git.
 The repository contains configuration templates, not production passwords.
