@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 5 - Project Documentation</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 30px 18px;
+    font-family: Arial, sans-serif;
+    background: #eeeeee;
+    color: #263238;
+    line-height: 1.65;
+}
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border: 1px solid #ddd;
+}
+header {
+    background: #315b83;
+    color: white;
+    padding: 25px;
+    margin: -35px -35px 30px;
+}
+h1 { margin: 0; }
+h2 {
+    color: #315b83;
+    border-bottom: 2px solid #e5eaf0;
+    padding-bottom: 7px;
+    margin-top: 32px;
+}
+h3 { color: #315b83; }
+a { color: #245b8a; }
+code, pre {
+    background: #f1f3f5;
+    border-radius: 4px;
+}
+code { padding: 2px 5px; }
+pre {
+    padding: 14px;
+    overflow-x: auto;
+}
+.card {
+    background: #f7f9fb;
+    border-left: 4px solid #315b83;
+    padding: 14px 18px;
+    margin: 15px 0;
+}
+nav { margin-bottom: 20px; }
+nav a { margin-right: 16px; }
+footer {
+    margin-top: 35px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    color: #666;
+}
+@media (max-width: 600px) {
+    .container { padding: 22px; }
+    header { margin: -22px -22px 25px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+    <h1>Week 5 - CI/CD Pipeline and Self-Hosted LLM Chat</h1>
+    <p>Linux Administration Project Documentation</p>
+</header>
+
+<nav>
+    <a href="/viikko5/">AI Chat</a>
+    <a href="/viikko5/docs">Documentation</a>
+    <a href="https://github.com/xdHaukkax/Linux-Administration" target="_blank" rel="noopener">GitHub Repository</a>
+</nav>
+<h2>1. Project Overview</h2>
+<p>
+This project implements a self-hosted AI chat application. The application
+uses Flask and Gunicorn, a locally hosted language model through Ollama,
+and MariaDB to store conversation history.
+</p>
+<div class="card">
+    <strong>Chat address:</strong>
+    <a href="http://128.214.252.10/viikko5/">Open the AI chat</a><br>
+    <strong>Documentation:</strong> /viikko5/docs<br>
+    <strong>Repository:</strong>
+    <a href="https://github.com/xdHaukkax/Linux-Administration">
+    Linux-Administration</a>
+</div>
+
+<h2>2. Application Architecture</h2>
+<p>The request travels through the following components:</p>
+<pre>
+User's browser
+     |
+     v
+Nginx - public HTTP port 80
+     |
+     v
+Gunicorn - 127.0.0.1:8001
+     |
+     +------> Flask application
+     |              |
+     |              +----> Ollama - 127.0.0.1:11434
+     |              |       Local language model
+     |              |
+     |              +----> MariaDB
+     |                      Conversation history
+     |
+     v
+Response to the browser
+</pre>
+<p>
+Nginx forwards requests under <code>/viikko5/</code> to the application.
+The Flask application sends prompts to the local Ollama service and
+stores user and assistant messages in MariaDB.
+</p>
+
+<h2>3. Technologies</h2>
+<ul>
+    <li>Python and Flask for the web application.</li>
+    <li>Gunicorn as the application server.</li>
+    <li>Nginx as the reverse proxy.</li>
+    <li>Ollama for local language model inference.</li>
+    <li>Qwen 2.5 3B as the selected language model.</li>
+    <li>MariaDB for persistent conversation history.</li>
+    <li>GitHub Actions for continuous integration and deployment.</li>
+    <li>Ruff and pytest for code quality and automated tests.</li>
+</ul>
+
+<h2>4. CI/CD Pipeline</h2>
+<p>
+The GitHub Actions workflow is stored in
+<code>.github/workflows/ci-cd.yml</code>.
+It runs on pushes and pull requests targeting the main branch.
+</p>
+<ol>
+    <li>GitHub Actions checks out the repository.</li>
+    <li>Python 3.12 and project dependencies are installed.</li>
+    <li>Ruff checks the application and tests.</li>
+    <li>Pytest runs the automated test suite.</li>
+    <li>Deployment runs only after successful tests on a push to main.</li>
+    <li>The application and configuration files are copied to the server.</li>
+    <li>The deployment script installs the configuration, reloads Nginx,
+        restarts the Week 5 service and verifies the health endpoint.</li>
+</ol>
+<p>
+A failed test prevents the deployment job from running. This was tested
+with an intentionally failing test, which caused the workflow to fail.
+The test was then removed and the pipeline succeeded again.
+</p>
+
+<h2>5. Deployment and Configuration</h2>
+<p>
+The deployment uses a dedicated <code>deploy</code> Linux account and a
+separate SSH key configured as a GitHub Actions secret. The account can
+run only the restricted deployment script through sudo.
+</p>
+<p>Important configuration files in the repository:</p>
+<ul>
+    <li><code>viikko5/deploy/deploy.sh</code> - deployment entry point.</li>
+    <li><code>viikko5/config/viikko5.service</code> - systemd service.</li>
+    <li><code>viikko5/config/nginx-viikko5.conf</code> - Nginx location rules.</li>
+    <li><code>viikko5/config/schema.sql</code> - MariaDB table schema.</li>
+    <li><code>.github/workflows/ci-cd.yml</code> - CI/CD workflow.</li>
+</ul>
+<p>
+The Nginx configuration is included from a separate snippet. This keeps
+the Week 5 configuration separate from the existing Week 1 and Week 2
+locations. The deployment tests the Nginx configuration before reloading it.
+Only the Week 5 application service is restarted during deployment.
+</p>
+
+<h2>6. Users, Database and Security</h2>
+<ul>
+    <li>The application runs as the dedicated Linux user <code>viikko5</code>.</li>
+    <li>The systemd service uses the <code>viikko5</code> group.</li>
+    <li>Database credentials are stored in
+        <code>/etc/viikko5/viikko5.env</code>, not in the repository.</li>
+    <li>The MariaDB account <code>viikko5_user</code> has
+        SELECT, INSERT and CREATE privileges on the
+        <code>viikko5_chat</code> database.</li>
+    <li>The deployment SSH private key is stored in GitHub Secrets.</li>
+    <li>Ollama and Gunicorn listen on localhost, not on public interfaces.</li>
+</ul>
+<p>
+The environment file and private keys must not be committed to Git.
+The repository contains configuration templates, not production passwords.
+</p>
+
+<h2>7. Model and Server Resources</h2>
+<p>
+The application uses the locally hosted <code>qwen2.5:3b</code> model.
+Ollama runs on the same server, so prompts are processed locally rather
+than sent to an external AI API.
+</p>
+<p>
+The model was selected to provide useful response quality while remaining
+suitable for the server's available resources. Resource usage can be
+checked with <code>free -h</code>, <code>df -h</code> and
+<code>ollama ps</code>.
+</p>
+
+<h2>8. Database and Conversation History</h2>
+<p>
+Conversation messages are stored in the MariaDB table
+<code>messages</code>. Each message includes a session ID, role, content
+and timestamp. The browser session identifies the conversation, allowing
+the chat history to be loaded after a page refresh.
+</p>
+<p>
+A new private browser session receives a separate session ID and starts
+with an empty conversation. The Week 5 chat database is stored locally
+on the application server; it is separate from the earlier Week 4
+replication setup.
+</p>
+
+<h2>9. Testing and Verification</h2>
+<ul>
+    <li>Ruff checks completed successfully.</li>
+    <li>Automated pytest tests passed after the intentional failure test
+        was removed.</li>
+    <li>An intentionally failing test was used to verify that failed
+        CI prevents deployment.</li>
+    <li>The chat was tested in a browser, including refreshing the page
+        and opening a new private session.</li>
+    <li>The health endpoint returned status <code>ok</code> and the
+        deployed commit SHA.</li>
+    <li>Week 1, Week 2 and Week 5 pages were checked after deployment.</li>
+    <li>The application and Ollama services were checked after a server
+        restart.</li>
+</ul>
+<p>
+Latest verified deployment commit:
+<code>29738933f5e4a61a9241bcdc628d8ed2d1192254</code>
+</p>
+<p>
+Health endpoint:
+<a href="http://128.214.252.10/viikko5/health">
+http://128.214.252.10/viikko5/health</a>
+</p>
+
+<h2>10. Lessons Learned</h2>
+<p>
+This project demonstrated how automated testing can protect a deployment
+from broken code. It also showed how application services, reverse proxy
+configuration, database permissions and deployment credentials must work
+together. Keeping the Week 5 Nginx configuration in a separate snippet
+helped avoid changing the existing Week 1 and Week 2 services.
+</p>
+
+<footer>
+    <a href="./">Back to AI Chat</a>
+    <p>Linux Administration - Week 5</p>
+</footer>
+</div>
+</body>
+</html>

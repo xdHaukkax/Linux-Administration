@@ -33,6 +33,17 @@ HTML = """
 <style>
 * {
     box-sizing: border-box;
+.site-nav {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.site-nav a {
+    color: white;
+    text-decoration: underline;
+    font-size: 14px;
 }
 
 body {
@@ -160,6 +171,11 @@ button:disabled {
 <body>
 <div class="container">
 
+<nav class="site-nav">
+    <a href="./">AI Chat</a>
+    <a href="docs">Documentation</a>
+    <a href="https://github.com/xdHaukkax/Linux-Administration" target="_blank" rel="noopener">GitHub Repository</a>
+</nav>
     <header>
         <div class="topline">
             <h1>AI Chat</h1>
@@ -292,6 +308,11 @@ def ensure_session():
 def index():
     return render_template_string(HTML)
 
+@app.route("/docs")
+def docs():
+    return render_template_string(
+        open("app/templates/docs.html", encoding="utf-8").read()
+    )
 
 @app.route("/health")
 def health():
