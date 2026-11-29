@@ -231,6 +231,15 @@ with an intentionally failing test, which caused the workflow to fail.
 The test was then removed and the pipeline succeeded again.
 </p>
 
+<div class="card">
+    <strong>GitHub Actions evidence:</strong>
+    <ul>
+        <li><a href="https://github.com/xdHaukkax/Linux-Administration/actions/runs/46207574225" target="_blank" rel="noopener">Failed workflow</a> - intentional test failure; deployment was blocked.</li>
+        <li><a href="https://github.com/xdHaukkax/Linux-Administration/actions/runs/46207635586" target="_blank" rel="noopener">Successful workflow</a> - pipeline passed after removing the failing test.</li>
+        <li><a href="https://github.com/xdHaukkax/Linux-Administration/actions/runs/46275865860" target="_blank" rel="noopener">Successful workflow</a> - documentation deployment.</li>
+    </ul>
+</div>
+
 <h2>5. Deployment and Configuration</h2>
 <p>
 The deployment uses a dedicated <code>deploy</code> Linux account and a
