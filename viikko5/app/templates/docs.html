@@ -277,9 +277,24 @@ than sent to an external AI API.
 </p>
 <p>
 The model was selected to provide useful response quality while remaining
-suitable for the server's available resources. Resource usage can be
-checked with <code>free -h</code>, <code>df -h</code> and
-<code>ollama ps</code>.
+suitable for the server's available resources. The server has 7.6 GiB
+of RAM and 77 GB of disk space, with approximately 67 GB available.
+</p>
+<div class="card">
+    <strong>Resource measurements with the model running:</strong>
+    <ul>
+        <li>Model memory usage: 2.2 GB.</li>
+        <li>Processor: 100% CPU.</li>
+        <li>Available RAM: 4.9 GiB.</li>
+        <li>Free RAM: 2.5 GiB.</li>
+        <li>Disk space available: 67 GB.</li>
+        <li>No swap space configured.</li>
+    </ul>
+</div>
+<p>
+The measurements were collected using <code>free -h</code>,
+<code>df -h /</code>, <code>ollama ps</code> and
+<code>ollama list</code>.
 </p>
 
 <h2>8. Database and Conversation History</h2>
@@ -312,8 +327,8 @@ replication setup.
         restart.</li>
 </ul>
 <p>
-Latest verified deployment commit:
-<code>29738933f5e4a61a9241bcdc628d8ed2d1192254</code>
+The currently deployed commit SHA can be verified from the live
+<a href="http://128.214.252.10/viikko5/health">health endpoint</a>.
 </p>
 <p>
 Health endpoint:
