@@ -1,3 +1,4 @@
+
 name: Week 5 CI/CD
 
 on:
@@ -5,6 +6,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -34,3 +38,47 @@ jobs:
         run: |
           cd viikko5
           PYTHONPATH=. pytest -v
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh-keygen -y -f ~/.ssh/id_ed25519 > /dev/null
+
+      - name: Copy application to server
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+        run: |
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes" \
+            viikko5/app/ deploy@"$SERVER_HOST":/home/deploy/releases/app/
+
+          scp -i ~/.ssh/id_ed25519 \
+            viikko5/requirements.txt \
+            deploy@"$SERVER_HOST":/home/deploy/releases/requirements.txt
+
+          scp -i ~/.ssh/id_ed25519 \
+            viikko5/deploy/deploy.sh \
+            deploy@"$SERVER_HOST":/home/deploy/deploy.sh
+
+      - name: Deploy application
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          ssh -i ~/.ssh/id_ed25519 deploy@"$SERVER_HOST" \
+            "bash /home/deploy/deploy.sh '$COMMIT'"
