@@ -33,50 +33,67 @@ HTML = """
 <style>
 * {
     box-sizing: border-box;
-.site-nav {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-top: 14px;
-}
-
-.site-nav a {
-    color: white;
-    text-decoration: underline;
-    font-size: 14px;
 }
 
 body {
     margin: 0;
-    padding: 20px;
+    padding: 24px;
     font-family: Arial, sans-serif;
-    background-color: #eeeeee;
-    color: #222222;
+    background: #edf2f7;
+    color: #263445;
 }
 
 .container {
-    max-width: 800px;
-    height: 85vh;
+    max-width: 900px;
+    height: 88vh;
+    min-height: 500px;
     margin: 20px auto;
-    background-color: white;
-    border: 1px solid #cccccc;
+    background: white;
+    border: 1px solid #dce4ed;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(30, 55, 80, 0.10);
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
 header {
-    background-color: #315b83;
+    background: linear-gradient(120deg, #244665, #3976a8);
     color: white;
-    padding: 18px;
+    padding: 22px 26px;
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.site-nav a {
+    display: inline-block;
+    padding: 9px 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    transition: background 0.2s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    background: rgba(255,255,255,0.2);
 }
 
 header h1 {
     margin: 0 0 8px;
-    font-size: 24px;
+    font-size: 27px;
 }
 
 header p {
     margin: 0;
+    color: #e3edf6;
     font-size: 14px;
 }
 
@@ -84,85 +101,133 @@ header p {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
 }
 
 #status {
     font-size: 12px;
+    background: rgba(255,255,255,0.15);
+    padding: 6px 10px;
+    border-radius: 20px;
 }
 
 #messages {
     flex: 1;
     overflow-y: auto;
-    padding: 20px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
 }
 
 .message {
     max-width: 80%;
-    padding: 12px;
-    border-radius: 8px;
-    line-height: 1.5;
+    padding: 13px 16px;
+    border-radius: 14px;
+    line-height: 1.55;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
 .user {
     align-self: flex-end;
-    background-color: #d7e8f7;
+    background: #dceeff;
+    border-bottom-right-radius: 4px;
 }
 
 .assistant {
     align-self: flex-start;
-    background-color: #eeeeee;
+    background: #f0f3f7;
+    border-bottom-left-radius: 4px;
 }
 
 .welcome {
     text-align: center;
-    color: #666666;
+    color: #718096;
     margin: auto;
+}
+
+.welcome h2 {
+    color: #315b83;
 }
 
 form {
     display: flex;
-    padding: 15px;
-    border-top: 1px solid #cccccc;
+    padding: 18px;
+    border-top: 1px solid #e3e9ef;
     gap: 10px;
+    background: #fbfcfe;
 }
 
 input {
     flex: 1;
     min-width: 0;
-    padding: 12px;
-    border: 1px solid #aaaaaa;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e0;
+    border-radius: 10px;
     font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #3976a8;
+    box-shadow: 0 0 0 3px rgba(57,118,168,0.12);
 }
 
 button {
-    padding: 10px 20px;
-    background-color: #315b83;
+    padding: 11px 22px;
+    background: #315f89;
     color: white;
     border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
     cursor: pointer;
 }
 
 button:hover {
-    background-color: #244665;
+    background: #244665;
 }
 
 button:disabled {
-    background-color: #888888;
+    background: #888;
+    cursor: wait;
 }
 
 @media (max-width: 600px) {
+    body {
+        padding: 8px;
+    }
+
     .container {
-        height: 90vh;
+        height: 94vh;
+        min-height: 0;
         margin: 0 auto;
+        border-radius: 10px;
+    }
+
+    header {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    #messages {
+        padding: 14px;
     }
 
     .message {
         max-width: 95%;
+    }
+
+    form {
+        padding: 12px;
+    }
+
+    button {
+        padding: 10px 14px;
     }
 }
 </style>
@@ -171,12 +236,12 @@ button:disabled {
 <body>
 <div class="container">
 
-<nav class="site-nav">
-    <a href="./">AI Chat</a>
-    <a href="docs">Documentation</a>
-    <a href="https://github.com/xdHaukkax/Linux-Administration" target="_blank" rel="noopener">GitHub Repository</a>
-</nav>
     <header>
+        <nav class="site-nav">
+            <a class="active" href="./">AI Chat</a>
+            <a href="docs">Documentation</a>
+            <a href="https://github.com/xdHaukkax/Linux-Administration" target="_blank" rel="noopener">GitHub Repository</a>
+        </nav>
         <div class="topline">
             <h1>AI Chat</h1>
             <span id="status">Paikallinen AI</span>
