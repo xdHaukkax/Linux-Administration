@@ -1,0 +1,44 @@
+TEHTÄVÄ C – Kaksi aktiivisesti hyödynnettyä haavoittuvuutta
+
+Lähteet on tarkistettu 14.12.2026.
+
+1. CVE-2026-140097 – Vite
+
+Millaisesta haavoittuvuudesta on kyse?
+
+Vite on JavaScript-sovellusten kehityksessä käytettävä työkalu, jonka kehityspalvelin voidaan käynnistää Linux-palvelimella. Haavoittuvuus liittyy Viten moduulien käsittelyyn. Palvelin ei tarkista riittävästi HTTP-pyynnöstä saatavaa moduulitunnistetta ennen sen lisäämistä muodostettavaan JavaScript-koodiin. Hyökkääjä voi lähettää muokatun HTTP-pyynnön ja saada palvelimen suorittamaan hyökkääjän lisäämää koodia. Haavoittuvuus voi myös mahdollistaa palvelimen tiedostojen lukemisen. Hyökkäys edellyttää, että Viten kehityspalvelin on avattu verkon kautta käytettäväksi.
+
+Milloin haavoittuvuus julkaistiin ja milloin sitä alettiin hyödyntää?
+
+Viten tietoturvatiedote julkaistiin 10.11.2026. Aktiivisesta hyväksikäytöstä raportoitiin myöhemmin marraskuussa 2026. CISA lisäsi haavoittuvuuden KEV-luetteloon 11.12.2026.
+
+Milloin korjaus tuli saataville?
+
+Vite julkaisi korjatut versiot tietoturvatiedotteen yhteydessä 10.11.2026. Korjattuja versioita ovat esimerkiksi 8.3.7, 8.2.5, 8.1.7, 7.3.8 ja 6.4.6. Käytössä oleva versio tulee päivittää oman versionumeron mukaiseen korjattuun julkaisuun.
+
+Lähteet:
+https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+
+2. CVE-2026-46300 – Linux Kernel (Fragnesia)
+
+Millaisesta haavoittuvuudesta on kyse?
+
+CVE-2026-46300 on Linux-ytimen paikallinen oikeuksienkorotushaavoittuvuus, jota kutsutaan nimellä Fragnesia. Haavoittuvuus liittyy ytimen verkkoliikenteen käsittelyyn, erityisesti ESP-protokollan käsittelyyn TCP-yhteyden kautta. Ytimen virhe voi johtaa siihen, että hyökkääjä pystyy muuttamaan muistissa olevia tiedostosivuja, vaikka alkuperäiset tiedostot olisivat vain luettavissa. Tavallinen paikallinen käyttäjä voi onnistuneen hyökkäyksen avulla saada pääkäyttäjän oikeudet. Tämä on vakava riski Linux-palvelimelle, koska hyökkääjä voi saada hallinnan koko järjestelmään, jos hänellä on ensin mahdollisuus suorittaa paikallista koodia.
+
+Milloin haavoittuvuus julkaistiin ja milloin sitä alettiin hyödyntää?
+
+Haavoittuvuus julkistettiin 14.5.2026. CISA lisäsi sen Known Exploited Vulnerabilities -luetteloon 28.10.2026, mikä vahvistaa, että haavoittuvuutta oli havaittu käytettävän aktiivisesti.
+
+Milloin korjaus tuli saataville?
+
+Korjaus tehtiin Linux-ytimen lähdekoodiin toukokuussa 2026. Linux-jakelut julkaisivat omat korjatut kernel-pakettinsa tämän jälkeen. Esimerkiksi Debianin korjattuja versioita ovat Bookworm-jakelussa 6.1.174-1 ja Trixie-jakelussa 6.12.90-1. Palvelimelle tulee asentaa oman Linux-jakelun tarjoama korjattu kernel-versio ja käynnistää järjestelmä tarvittaessa uudelleen.
+
+Lähteet:
+https://security-tracker.debian.org/tracker/CVE-2026-46300
+https://git.kernel.org/linus/f84eca5817390257cef78013d0112481c503b4a3
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+
+Yhteenveto
+
+Molemmat haavoittuvuudet osoittavat, kuinka tärkeää palvelimien ohjelmistojen ja käyttöjärjestelmän säännöllinen päivittäminen on. Vite-haavoittuvuus voi mahdollistaa etäkoodinsuorituksen verkon kautta, kun taas Linux-ytimen haavoittuvuus voi antaa paikalliselle hyökkääjälle pääkäyttäjän oikeudet. Yritysten tulee seurata CISA:n KEV-luetteloa ja asentaa valmistajien tarjoamat tietoturvapäivitykset mahdollisimman nopeasti.
