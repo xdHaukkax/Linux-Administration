@@ -1,0 +1,12 @@
+table inet week7_test {
+    chain input {
+        type filter hook input priority 10;
+        policy accept;
+
+        # Allow SSH connections
+        tcp dport 22 counter accept
+
+        # Block test port
+        tcp dport 31235 counter drop
+    }
+}
