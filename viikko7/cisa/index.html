@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CISA – Aktiivisesti hyödynnetyt haavoittuvuudet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef1f5;
+            color: #263445;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, #102b50, #174b78);
+            color: white;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 12px;
+            font-size: 32px;
+        }
+
+        header p {
+            margin: 5px;
+            color: #dce8f5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .intro, .card, .summary {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .card {
+            border-left: 5px solid #2475ad;
+        }
+
+        h2 {
+            color: #174b78;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #24577f;
+            margin-top: 24px;
+            margin-bottom: 8px;
+        }
+
+        .cve {
+            color: #174b78;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #fff0d9;
+            color: #8a4b08;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .dates {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .date {
+            background: #f0f5fa;
+            padding: 14px;
+            border-radius: 8px;
+        }
+
+        .date strong {
+            display: block;
+            color: #174b78;
+        }
+
+        a {
+            color: #1768a5;
+            overflow-wrap: anywhere;
+        }
+
+        a:hover {
+            color: #0c3c65;
+        }
+
+        .sources li {
+            margin-bottom: 8px;
+        }
+
+        .summary {
+            background: #e2edf7;
+            border-left: 5px solid #2475ad;
+        }
+
+        footer {
+            background: #102b50;
+            color: #dce8f5;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            .intro, .card, .summary {
+                padding: 19px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>CISA – Tietoturvahaavoittuvuudet</h1>
+    <p>Viikon 7 tehtävä C</p>
+    <p>Kaksi aktiivisesti hyödynnettyä haavoittuvuutta</p>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <h2>Johdanto</h2>
+        <p>
+            Tässä tehtävässä tutkitaan kahta erilaista aktiivisesti
+            hyödynnettyä ohjelmistohaavoittuvuutta, jotka voivat
+            vaikuttaa Linux-palvelimia käyttäviin yrityksiin.
+        </p>
+        <p>
+            Lähteenä on käytetty Yhdysvaltain kyberturvallisuusvirasto
+            CISA:n Known Exploited Vulnerabilities (KEV) -luetteloa.
+            Luettelo sisältää haavoittuvuuksia, joiden aktiivisesta
+            hyväksikäytöstä on näyttöä.
+        </p>
+        <p>
+            <strong>Tarkastelupäivä:</strong> 14.12.2026
+        </p>
+    </section>
+
+    <section class="card">
+        <div class="cve">CVE-2026-140097</div>
+        <div class="tag">Vite – Etäkoodinsuoritus</div>
+
+        <h2>1. Vite-ohjelmiston haavoittuvuus</h2>
+
+        <h3>Millaisesta haavoittuvuudesta on kyse?</h3>
+        <p>
+            Vite on JavaScript-sovellusten kehityksessä käytettävä
+            työkalu, jonka kehityspalvelin voidaan käynnistää
+            Linux-palvelimella. Haavoittuvuus liittyy Viten
+            moduulitunnisteiden käsittelyyn. Palvelin ei tarkista
+            riittävästi HTTP-pyynnöstä saatavaa tietoa ennen sen
+            lisäämistä muodostettavaan JavaScript-koodiin.
+        </p>
+        <p>
+            Hyökkääjä voi lähettää muokatun HTTP-pyynnön ja saada
+            palvelimen käsittelemään hyökkääjän lisäämää koodia.
+            Tämä voi mahdollistaa palvelimen paikallisten tiedostojen
+            lukemisen ja mielivaltaisen koodin suorittamisen
+            kehityspalvelimen prosessissa. Haavoittuvuus koskee
+            erityisesti verkkoon avattuja Viten kehityspalvelimia.
+        </p>
+
+        <h3>Julkaisu ja aktiivinen hyväksikäyttö</h3>
+        <div class="dates">
+            <div class="date">
+                <strong>Korjaus julkaistu</strong>
+                10.11.2026
+            </div>
+            <div class="date">
+                <strong>CVE-tietue julkaistu</strong>
+                30.11.2026
+            </div>
+            <div class="date">
+                <strong>CISA KEV -luettelo</strong>
+                11.12.2026
+            </div>
+        </div>
+
+        <p>
+            CISA lisäsi haavoittuvuuden KEV-luetteloon
+            11.12.2026. Tämä vahvistaa, että haavoittuvuutta
+            on havaittu hyödynnettävän aktiivisesti.
+        </p>
+
+        <h3>Milloin korjaus tuli saataville?</h3>
+        <p>
+            Vite julkaisi korjatut versiot 10.11.2026.
+            Korjattuja versioita ovat esimerkiksi 6.4.6,
+            7.3.8, 8.1.7, 8.2.5 ja 8.3.7.
+            Käytössä oleva versio tulee päivittää sitä
+            vastaavaan korjattuun julkaisuun.
+        </p>
+
+        <h3>Lähteet</h3>
+        <ul class="sources">
+            <li>
+                <a href="https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7" target="_blank" rel="noopener">
+                    Viten virallinen tietoturvatiedote
+                </a>
+            </li>
+            <li>
+                <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">
+                    CISA KEV -luettelo
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <div class="cve">CVE-2026-46300</div>
+        <div class="tag">Linux Kernel – Oikeuksien korotus</div>
+
+        <h2>2. Linux Kernel – Fragnesia</h2>
+
+        <h3>Millaisesta haavoittuvuudesta on kyse?</h3>
+        <p>
+            CVE-2026-46300 on Linux-ytimen paikallinen
+            oikeuksienkorotushaavoittuvuus, jota kutsutaan nimellä
+            Fragnesia. Haavoittuvuus liittyy ytimen verkkoliikenteen
+            käsittelyyn ja erityisesti ESP-protokollan käsittelyyn
+            TCP-yhteyden kautta.
+        </p>
+        <p>
+            Ytimen virheen vuoksi muistissa olevien tiedostosivujen
+            sisältöä voidaan tietyissä tilanteissa muuttaa.
+            Paikallinen, tavallinen käyttäjä voi onnistuneen
+            hyökkäyksen avulla saada pääkäyttäjän oikeudet.
+            Tämä on vakava riski Linux-palvelimelle, koska hyökkääjä
+            voi saada laajat oikeudet koko järjestelmään.
+        </p>
+
+        <h3>Julkaisu ja aktiivinen hyväksikäyttö</h3>
+        <div class="dates">
+            <div class="date">
+                <strong>Julkistettu</strong>
+                13.5.2026
+            </div>
+            <div class="date">
+                <strong>CVE-tietue julkaistu</strong>
+                23.5.2026
+            </div>
+            <div class="date">
+                <strong>CISA KEV -luettelo</strong>
+                28.10.2026
+            </div>
+        </div>
+
+        <p>
+            Haavoittuvuus tuli julkisuuteen toukokuussa 2026.
+            CISA lisäsi sen KEV-luetteloon 28.10.2026,
+            mikä osoittaa, että sitä on havaittu käytettävän
+            aktiivisesti.
+        </p>
+
+        <h3>Milloin korjaus tuli saataville?</h3>
+        <p>
+            Linux-ytimeen julkaistiin korjauksia toukokuussa 2026.
+            Jakelut toimittavat korjaukset omien kernel-pakettiensa
+            kautta eri aikoina. Esimerkiksi Debian Bookwormin
+            korjattu paketti on 6.1.174-1 ja Trixien paketti
+            6.12.90-1. Ubuntu 24.04 LTS:n korjattu versio on
+            6.8.0-124.124.
+        </p>
+        <p>
+            Palvelimelle tulee asentaa oman Linux-jakelun tarjoama
+            korjattu kernel-versio. Päivityksen jälkeen järjestelmä
+            tulee tarvittaessa käynnistää uudelleen.
+        </p>
+
+        <h3>Lähteet</h3>
+        <ul class="sources">
+            <li>
+                <a href="https://ubuntu.com/security/CVE-2026-46300" target="_blank" rel="noopener">
+                    Ubuntu Security – CVE-2026-46300
+                </a>
+            </li>
+            <li>
+                <a href="https://security-tracker.debian.org/tracker/CVE-2026-46300" target="_blank" rel="noopener">
+                    Debian Security Tracker
+                </a>
+            </li>
+            <li>
+                <a href="https://www.kyberturvallisuuskeskus.fi/fi/haavoittuvuudet/haavoittuvuus-2026-10" target="_blank" rel="noopener">
+                    Traficom – Fragnesia-haavoittuvuus
+                </a>
+            </li>
+            <li>
+                <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">
+                    CISA KEV -luettelo
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <section class="summary">
+        <h2>Yhteenveto</h2>
+        <p>
+            Molemmat haavoittuvuudet osoittavat, kuinka tärkeää
+            palvelimien ohjelmistojen ja käyttöjärjestelmän
+            säännöllinen päivittäminen on.
+        </p>
+        <p>
+            Vite-haavoittuvuus voi mahdollistaa etäkoodinsuorituksen
+            verkon kautta. Linux-ytimen Fragnesia-haavoittuvuus
+            puolestaan voi antaa paikalliselle hyökkääjälle
+            pääkäyttäjän oikeudet.
+        </p>
+        <p>
+            Yritysten tulee seurata CISA:n KEV-luetteloa,
+            rajoittaa tarpeettomia verkkoyhteyksiä ja asentaa
+            valmistajien tarjoamat tietoturvapäivitykset
+            mahdollisimman nopeasti.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    Linux Administration – Week 7 | Task C | 2026
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viikko 7 – Tehtävä D</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            color: #263445;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #142d4e;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            color: #174b7a;
+            margin-top: 0;
+        }
+
+        .severity {
+            display: inline-block;
+            background: #fde8e7;
+            color: #a42620;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .info {
+            background: #edf4fb;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        a {
+            color: #1769aa;
+        }
+
+        footer {
+            text-align: center;
+            color: #687789;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Linux Administration – Week 7</h1>
+    <p>Task D: Node.js and NGINX vulnerabilities</p>
+</header>
+
+<main>
+
+    <section class="card">
+        <h2>1. Node.js – CVE-2024-21896</h2>
+        <p><span class="severity">CVSS 9.8 – Critical</span></p>
+
+        <div class="info">
+            <strong>Published:</strong> 20 February 2024<br>
+            <strong>Fixed versions:</strong> Node.js 20.11.1 and 21.6.2
+        </div>
+
+        <p>
+            CVE-2024-21896 is a path traversal vulnerability in
+            Node.js. It affects the experimental permission model
+            in Node.js 20 and Node.js 21.
+        </p>
+
+        <p>
+            The vulnerability is caused by the possibility of
+            modifying internal Buffer functionality. This can
+            bypass path validation and allow access to files
+            outside the paths that should be permitted.
+            As a result, an attacker may be able to bypass
+            filesystem restrictions.
+        </p>
+
+        <p>
+            The vulnerability was fixed in Node.js security
+            releases 20.11.1 and 21.6.2.
+        </p>
+
+        <h3>Sources</h3>
+        <ul>
+            <li>
+                <a href="https://nodejs.org/en/blog/release/v20.11.1/">
+                    Node.js security release 20.11.1
+                </a>
+            </li>
+            <li>
+                <a href="https://app.opencve.io/cve/CVE-2024-21896">
+                    CVE-2024-21896 details and CVSS score
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>2. NGINX – CVE-2026-123007</h2>
+        <p><span class="severity">CVSS 8.1 – High</span></p>
+
+        <div class="info">
+            <strong>Published:</strong> 18 November 2026<br>
+            <strong>Fixed versions:</strong> NGINX Open Source 1.30.7
+            and 1.31.9
+        </div>
+
+        <p>
+            CVE-2026-123007 is a heap-based buffer overflow
+            vulnerability in the NGINX HTTP/2 module.
+            It affects NGINX Open Source and NGINX Plus
+            configurations that use HTTP/2.
+        </p>
+
+        <p>
+            The vulnerability occurs when NGINX processes
+            specially crafted network traffic and the HTTP/2
+            flow control window exceeds its allowed limit.
+            This can cause memory corruption and crash an
+            NGINX worker process.
+        </p>
+
+        <p>
+            Under certain conditions, an attacker may also
+            be able to execute code remotely with the
+            privileges of the NGINX worker process.
+        </p>
+
+        <p>
+            F5 published security updates on 18 November 2026.
+            The fixed NGINX Open Source versions include
+            1.30.7 and 1.31.9.
+        </p>
+
+        <h3>Sources</h3>
+        <ul>
+            <li>
+                <a href="https://my.f5.com/s/article/K000163926">
+                    F5 security advisory
+                </a>
+            </li>
+            <li>
+                <a href="https://cert.europa.eu/publications/security-advisories/2026-022">
+                    CERT-EU security advisory
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Conclusion</h2>
+        <p>
+            Both vulnerabilities demonstrate why server software
+            must be kept up to date. Node.js vulnerability
+            CVE-2024-21896 can bypass filesystem restrictions,
+            while NGINX vulnerability CVE-2026-123007 can cause
+            memory corruption, service interruptions and,
+            under certain conditions, remote code execution.
+        </p>
+        <p>
+            Installing security updates and using supported
+            software versions are important ways to protect
+            Linux servers.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    Linux Administration – Week 7
+</footer>
+
+</body>
+</html>
