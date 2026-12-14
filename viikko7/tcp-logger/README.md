@@ -96,3 +96,34 @@ sudo systemctl start tcp-logger
 ## Result
 
 The TCP logging service runs as a dedicated system user, is confined by AppArmor and systemd security settings, and protects its log file against overwriting using the append-only filesystem attribute.
+
+
+---
+
+## Screenshots and Verification
+
+The following screenshots demonstrate the functionality and security of the TCP Logger service.
+
+### 1. TCP Logger Service
+
+![TCP Logger Service](Näyttökuva%202026-12-14%20215217.png)
+
+### 2. AppArmor Security
+
+![AppArmor Security](Näyttökuva%202026-12-14%20215226.png)
+
+### 3. File Append-Only Protection
+
+![Append-only Protection](Näyttökuva%202026-12-14%20215235.png)
+
+### 4. TCP Logging Test
+
+![TCP Logging Test](Näyttökuva%202026-12-14%20215241.png)
+
+### 5. Overwrite Protection
+
+![Overwrite Protection](Näyttökuva%202026-12-14%20215248.png)
+
+### 6. Additional Verification
+
+![Additional Verification](Näyttökuva%202026-12-14%20215337.png)
