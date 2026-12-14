@@ -2,9 +2,9 @@
 
 ## Overview
 
-This project implements a TCP logging service using Node.js, systemd and AppArmor.
+This project implements a restricted TCP logging service using Node.js, systemd and AppArmor.
 
-The service listens for incoming TCP connections on port `31234` and writes received messages to a log file with timestamps.
+The service listens for incoming TCP connections on port `31234` and appends received messages to a log file with timestamps.
 
 ## Features
 
@@ -13,8 +13,9 @@ The service listens for incoming TCP connections on port `31234` and writes rece
 - Runs as a systemd service.
 - Starts automatically at boot.
 - AppArmor profile running in enforce mode.
-- Logs messages to `/var/log/tcp-logger/access.log`.
-- Restricted file system access using systemd security settings.
+- Log file protected with the Linux append-only attribute (`chattr +a`).
+- Restricted filesystem access using systemd security settings.
+- Graceful service shutdown using SIGTERM.
 
 ## Project files
 
@@ -33,9 +34,23 @@ The service listens for incoming TCP connections on port `31234` and writes rece
 | Log directory | /var/log/tcp-logger |
 | Log file | /var/log/tcp-logger/access.log |
 
+## Security
+
+The service runs as an unprivileged user and uses an AppArmor profile in enforce mode.
+
+The log file has the append-only attribute enabled:
+
+```bash
+sudo chattr +a /var/log/tcp-logger/access.log
+```
+
+This prevents existing log contents from being overwritten or the file from being truncated.
+
+The systemd service also uses `ProtectSystem=strict`, `ProtectHome=true` and `NoNewPrivileges=true`.
+
 ## Testing
 
-The service can be checked with:
+Check the service status:
 
 ```bash
 sudo systemctl status tcp-logger
@@ -50,4 +65,34 @@ printf 'TCP logger test\n' > /dev/tcp/127.0.0.1/31234
 Check the log:
 
 ```bash
-sudo tail -n 5 /var/log/tcp-logger/access
+sudo tail -n 5 /var/log/tcp-logger/access.log
+```
+
+Check the append-only attribute:
+
+```bash
+sudo lsattr /var/log/tcp-logger/access.log
+```
+
+Test that overwriting the log is denied:
+
+```bash
+sudo sh -c 'echo "Overwrite test" > /var/log/tcp-logger/access.log'
+```
+
+Expected result:
+
+```text
+Operation not permitted
+```
+
+Test graceful shutdown:
+
+```bash
+sudo systemctl stop tcp-logger
+sudo systemctl start tcp-logger
+```
+
+## Result
+
+The TCP logging service runs as a dedicated system user, is confined by AppArmor and systemd security settings, and protects its log file against overwriting using the append-only filesystem attribute.

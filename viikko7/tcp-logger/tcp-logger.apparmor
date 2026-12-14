@@ -17,7 +17,6 @@ profile tcp-logger flags=(enforce, attach_disconnected) {
     # Log directory and file
     /var/log/tcp-logger/ r,
     /var/log/tcp-logger/access.log rw,
-
     # Required system information
     /proc/version_signature r,
     /proc/[0-9]*/cgroup r,
@@ -28,4 +27,5 @@ profile tcp-logger flags=(enforce, attach_disconnected) {
 
     # Network access
     network inet stream,
+signal (send) set=term peer=unconfined,
 }
